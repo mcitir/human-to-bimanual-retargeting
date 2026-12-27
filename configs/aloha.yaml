@@ -1,0 +1,27 @@
+model_xml: third_party/mujoco_menagerie/aloha/scene.xml
+home_keyframe: neutral_pose
+
+data:
+  frame_rate_hz: 30.0
+  min_confidence: 0.5        # frames below this are left out of the statistics
+
+alignment:
+  scale: 1.0
+  workspace_center_xy: [0.0, -0.019]  # midpoint between the arm bases
+  table_clearance_m: 0.01    # height of the lowest pinch point
+
+ik:
+  position_cost: 1.0
+  orientation_cost: 0.3
+  posture_cost: 0.0001
+  damping: 0.00001
+  iterations_first_frame: 300
+  iterations_per_frame: 20
+  solver: daqp
+
+feasibility:
+  max_position_error_m: 0.02
+  max_orientation_error_deg: 20.0
+  max_joint_speed_rad_s: 3.14159   # from the vx300s URDF
+  max_penetration_m: 0.002
+  min_feasible_share: 0.95         # share of good frames for an episode to pass
